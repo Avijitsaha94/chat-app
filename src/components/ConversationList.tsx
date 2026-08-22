@@ -54,11 +54,11 @@ export function ConversationList({
   return (
     <ul className="flex-1 overflow-y-auto">
       {conversations.map((c) => {
+        const participants = c.participants ?? [];
         const title =
           c.type === "group"
             ? c.name || "Group"
-            : c.participants.find((p) => p.id !== user?.id)?.name ||
-              "Unknown";
+            : participants.find((p) => p.id !== user?.id)?.name || "Unknown";
         const preview = c.lastMessage?.text || "No messages yet";
         const time = c.lastMessage
           ? (() => {

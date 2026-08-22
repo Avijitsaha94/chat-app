@@ -126,11 +126,12 @@ export function ChatWindow({ conversation }: Props) {
     }
   }
 
+  const participants = conversation.participants ?? [];
+
   const title =
     conversation.type === "group"
       ? conversation.name || "Group"
-      : conversation.participants.find((p) => p.id !== user?.id)?.name ||
-        "Conversation";
+      : participants.find((p) => p.id !== user?.id)?.name || "Conversation";
 
   return (
     <div className="flex h-full flex-1 flex-col">
@@ -138,7 +139,7 @@ export function ChatWindow({ conversation }: Props) {
         <h2 className="font-medium text-neutral-900">{title}</h2>
         {conversation.type === "group" && (
           <p className="text-xs text-neutral-500">
-            {conversation.participants.length} members
+            {participants.length} members
           </p>
         )}
       </div>
@@ -188,9 +189,7 @@ export function ChatWindow({ conversation }: Props) {
             const showSenderName =
               conversation.type === "group" &&
               (!prev || prev.senderId !== m.senderId);
-            const sender = conversation.participants.find(
-              (p) => p.id === m.senderId
-            );
+            const sender = participants.find((p) => p.id === m.senderId);
             return (
               <MessageBubble
                 key={m.id}
