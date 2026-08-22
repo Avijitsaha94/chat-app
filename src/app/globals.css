@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* This app has one deliberate light theme — no auto dark-mode switching.
+   (Removed: the create-next-app default `@media (prefers-color-scheme:
+   dark)` block + unlayered `body { background }` rule. That combination is
+   a known Tailwind v4 gotcha — an unlayered rule always wins over layered
+   Tailwind utility classes regardless of specificity, so on a device in
+   dark mode it silently overrode `bg-neutral-50` on <body> and forced a
+   black page. Kept colors explicit via Tailwind classes instead.) */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes radar-ping {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-radar {
+  animation: radar-ping 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+.animate-rise-in {
+  animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
