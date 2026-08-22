@@ -1,7 +1,7 @@
 # PingBoard — Real-time Chat (Take-Home Assignment)
 
-Live demo (app): `<ADD_VERCEL_URL>/login`
-Live demo (landing page): `<ADD_VERCEL_URL>/`
+Live demo (app): `https://chat-app-gray-two-89.vercel.app/login`
+Live demo (landing page): `https://chat-app-gray-two-89.vercel.app`
 API docs: see [`API.md`](./API.md)
 
 ## Tech stack
