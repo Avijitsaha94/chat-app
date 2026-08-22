@@ -19,6 +19,27 @@ export function getSocket(token: string) {
     reconnectionDelay: 1000,
   });
 
+  // TEMP DEBUG — remove before final submission. Confirms the socket
+  // actually connects, and logs the raw shape of every incoming event so
+  // we can see real field names (e.g. is it "message:new" with a flat
+  // Message object, or wrapped differently?).
+  socket.on("connect", () => {
+    // eslint-disable-next-line no-console
+    console.debug("[socket debug] connected:", socket?.id);
+  });
+  socket.on("connect_error", (err) => {
+    // eslint-disable-next-line no-console
+    console.debug("[socket debug] connect_error:", err.message);
+  });
+  socket.on("disconnect", (reason) => {
+    // eslint-disable-next-line no-console
+    console.debug("[socket debug] disconnected:", reason);
+  });
+  socket.onAny((event, ...args) => {
+    // eslint-disable-next-line no-console
+    console.debug(`[socket debug] event "${event}":`, args);
+  });
+
   return socket;
 }
 

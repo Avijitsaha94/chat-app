@@ -78,6 +78,12 @@ async function request<T>(
   // Some endpoints (e.g. DELETE) may return no content.
   const text = await res.text();
   const parsed = text ? JSON.parse(text) : undefined;
+
+  // TEMP DEBUG — remove before final submission. Logs the raw, un-normalized
+  // response so we can see real field names (e.g. senderId vs sender.id).
+  // eslint-disable-next-line no-console
+  console.debug(`[api debug] ${path} raw response:`, parsed);
+
   return normalizeIds<T>(parsed);
 }
 
